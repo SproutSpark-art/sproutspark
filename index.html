@@ -23,7 +23,8 @@
 .parent-panel{background:linear-gradient(135deg,#eef9f1,#f2edff);border-radius:28px;padding:24px;box-shadow:var(--shadow)}
 .parent-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.parent-card{background:white;border:1px solid #eeedf2;border-radius:20px;padding:18px}.parent-form{display:grid;gap:10px}.parent-form input,.parent-form select{width:100%;padding:12px;border:1px solid #dfe3eb;border-radius:12px;font:inherit;color:var(--ink);background:white}.parent-btn{padding:12px 16px;border-radius:13px;background:var(--green);color:white;font-weight:900}.parent-btn.alt{background:#6d65b5}.parent-btn.light{background:#fff0bd;color:#785b20}.parent-status{min-height:24px;font-size:.9rem;color:#53627c;line-height:1.5}.child-list{display:grid;gap:10px}.child-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f7faf8;padding:12px;border-radius:14px}.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{background:white;border-radius:16px;padding:14px}.metric strong{display:block;font-size:1.5rem}.dashboard-hidden{display:none!important}.lang-pills{display:flex;gap:7px;flex-wrap:wrap}.lang-pills span{background:#fff;border-radius:99px;padding:6px 10px;font-size:.8rem}
 .achievement-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.achievement{border:1px solid #ececf2;border-radius:15px;padding:12px;background:#fafbfc;display:flex;gap:9px;align-items:center}.achievement .badge-icon{font-size:1.8rem;filter:grayscale(1);opacity:.45}.achievement.earned{background:#fff9df;border-color:#f1d77a}.achievement.earned .badge-icon{filter:none;opacity:1}.achievement strong{display:block;font-size:.9rem}.achievement small{color:var(--muted)}.history-list{display:grid;gap:8px;margin-top:12px}.history-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 13px;background:#f7faf8;border-radius:12px}.history-row strong{display:block}.history-row small{color:var(--muted)}
-.weekly-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.weekly-card{border:1px solid #ececf2;border-radius:16px;padding:15px;background:#fff}.weekly-bars{height:142px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;margin-top:12px}.weekly-day{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0}.weekly-track{height:105px;width:100%;display:flex;align-items:flex-end;justify-content:center;background:#f5f6f8;border-radius:9px 9px 4px 4px;overflow:hidden}.weekly-fill{width:72%;min-height:3px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#8b7bd1,#69c69b);transition:height .25s}.weekly-day small{font-size:.75rem;color:var(--muted)}.weekly-day b{font-size:.75rem}.weekly-total{font-size:1.45rem;font-weight:800;margin-top:5px}.weekly-caption{font-size:.83rem;color:var(--muted)}.weekly-empty{color:var(--muted);font-size:.85rem;margin-top:8px}@media(max-width:760px){.weekly-grid{grid-template-columns:1fr}.weekly-bars{gap:5px}}@media(max-width:760px){.achievement-grid{grid-template-columns:1fr 1fr}.history-row{align-items:flex-start;flex-direction:column}}
+.weekly-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.weekly-card{border:1px solid #ececf2;border-radius:16px;padding:15px;background:#fff}.weekly-bars{height:142px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;margin-top:12px}.weekly-day{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0}.weekly-track{height:105px;width:100%;display:flex;align-items:flex-end;justify-content:center;background:#f5f6f8;border-radius:9px 9px 4px 4px;overflow:hidden}.weekly-fill{width:72%;min-height:3px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#8b7bd1,#69c69b);transition:height .25s}.weekly-day small{font-size:.75rem;color:var(--muted)}.weekly-day b{font-size:.75rem}.weekly-total{font-size:1.45rem;font-weight:800;margin-top:5px}.weekly-caption{font-size:.83rem;color:var(--muted)}.weekly-empty{color:var(--muted);font-size:.85rem;margin-top:8px}
+.skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.skill-card{background:#fff;border:1px solid #ececf2;border-radius:16px;padding:14px}.skill-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.skill-title{font-weight:900}.skill-meta{font-size:.82rem;color:var(--muted);margin-top:5px}.skill-track{height:9px;background:#f0f1f5;border-radius:99px;overflow:hidden;margin-top:10px}.skill-fill{height:100%;width:0;background:linear-gradient(90deg,#70c995,#8b7bd1);border-radius:99px}.skill-footnote{font-size:.82rem;color:var(--muted);margin-top:10px;line-height:1.5}@media(max-width:760px){.skill-grid{grid-template-columns:1fr}}@media(max-width:760px){.weekly-grid{grid-template-columns:1fr}.weekly-bars{gap:5px}}@media(max-width:760px){.achievement-grid{grid-template-columns:1fr 1fr}.history-row{align-items:flex-start;flex-direction:column}}
 @media(max-width:760px){.parent-grid{grid-template-columns:1fr}.metric-row{grid-template-columns:1fr 1fr}.parent-panel{padding:16px}}
 </style>
 </head>
@@ -64,6 +65,7 @@
 </div>
 <div class="parent-card" style="margin-top:16px"><h3>📚 Learning progress</h3><p class="small" id="selected-child-label">Choose a child profile to view progress.</p><div class="metric-row"><div class="metric"><strong id="progress-games">0</strong><span class="small">Games completed</span></div><div class="metric"><strong id="progress-stars">0 ⭐</strong><span class="small">Stars earned</span></div><div class="metric"><strong id="progress-activities">0</strong><span class="small">Activities played</span></div></div><div id="progress-list" class="small" style="margin-top:14px">Progress will appear here after a game is completed while a child profile is selected.</div>
 <div style="margin-top:22px"><h3>📅 Weekly learning progress</h3><p class="small">A look at your child’s learning activity from Monday to Sunday this week.</p><div id="weekly-range" class="weekly-caption"></div><div class="weekly-grid"><div class="weekly-card"><strong>🎮 Games completed</strong><div id="weekly-games-total" class="weekly-total">0</div><div class="weekly-caption">games this week</div><div id="weekly-games-chart" class="weekly-bars"></div></div><div class="weekly-card"><strong>⭐ Stars earned</strong><div id="weekly-stars-total" class="weekly-total">0</div><div class="weekly-caption">stars this week</div><div id="weekly-stars-chart" class="weekly-bars"></div></div></div><p id="weekly-note" class="weekly-empty">Your weekly activity will appear here after games are completed.</p></div>
+<div style="margin-top:22px"><h3>📚 Learning skills breakdown</h3><p class="small">See which learning areas your child has practised through completed games.</p><div id="skill-breakdown" class="skill-grid"><p class="small">Skill activity will appear here after games are completed.</p></div><p class="skill-footnote">Percentages show each skill area’s share of completed activities. They are activity indicators, not a test score or measure of mastery.</p></div>
 <div style="margin-top:22px"><h3>🏆 Achievement badges</h3><p class="small">Badges unlock automatically as your child learns and plays.</p><div id="achievement-list" class="achievement-grid"></div></div>
 <div style="margin-top:22px"><h3>🕹️ Game history</h3><div id="game-history" class="history-list small">Completed games will appear here.</div></div>
 </div>
@@ -125,6 +127,34 @@ function renderProgress(rows){
       name.textContent=gameNames[r.game_key]||r.game_key;
       date.textContent=new Date(r.completed_at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
       score.textContent=(r.stars||0)+" ⭐";detail.append(name,date);line.append(detail,score);history.appendChild(line);
+    });
+  }
+  const skillGroups=[
+    {key:"abc",title:"Alphabet & letters",icon:"🔤",color:"#70c995"},
+    {key:"number",title:"Numbers & counting",icon:"🔢",color:"#f0c45d"},
+    {key:"shape",title:"Shapes & patterns",icon:"🧩",color:"#8b7bd1"},
+    {key:"memory",title:"Memory & focus",icon:"🧠",color:"#ee9a8d"},
+    {key:"word",title:"Early words",icon:"📝",color:"#70aee0"}
+  ];
+  const skillHost=document.getElementById("skill-breakdown");
+  skillHost.innerHTML="";
+  const skillTotals=skillGroups.map(group=>{
+    const matching=rows.filter(r=>r.game_key===group.key);
+    return {...group,games:matching.length,stars:matching.reduce((n,r)=>n+(r.stars||0),0)};
+  });
+  if(!rows.length){
+    const empty=document.createElement("p");empty.className="small";empty.textContent="Complete a learning game to see activity by skill area.";skillHost.appendChild(empty);
+  }else{
+    skillTotals.forEach(skill=>{
+      const share=Math.round(skill.games/rows.length*100);
+      const card=document.createElement("div");card.className="skill-card";
+      const top=document.createElement("div");top.className="skill-top";
+      const title=document.createElement("span");title.className="skill-title";title.textContent=skill.icon+" "+skill.title;
+      const percent=document.createElement("strong");percent.textContent=share+"%";top.append(title,percent);
+      const meta=document.createElement("div");meta.className="skill-meta";meta.textContent=skill.games+" game"+(skill.games===1?"":"s")+" completed · "+skill.stars+" stars";
+      const track=document.createElement("div");track.className="skill-track";track.setAttribute("role","progressbar");track.setAttribute("aria-label",skill.title+" share of completed activities");track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","100");track.setAttribute("aria-valuenow",String(share));
+      const fill=document.createElement("div");fill.className="skill-fill";fill.style.width=share+"%";fill.style.background=skill.color;track.appendChild(fill);
+      card.append(top,meta,track);skillHost.appendChild(card);
     });
   }
   const now=new Date(),monday=new Date(now);monday.setHours(0,0,0,0);monday.setDate(now.getDate()-((now.getDay()+6)%7));
