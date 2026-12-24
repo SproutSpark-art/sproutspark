@@ -22,7 +22,7 @@
 /* Parent dashboard */
 .parent-panel{background:linear-gradient(135deg,#eef9f1,#f2edff);border-radius:28px;padding:24px;box-shadow:var(--shadow)}
 .parent-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.parent-card{background:white;border:1px solid #eeedf2;border-radius:20px;padding:18px}.parent-form{display:grid;gap:10px}.parent-form input,.parent-form select{width:100%;padding:12px;border:1px solid #dfe3eb;border-radius:12px;font:inherit;color:var(--ink);background:white}.parent-btn{padding:12px 16px;border-radius:13px;background:var(--green);color:white;font-weight:900}.parent-btn.alt{background:#6d65b5}.parent-btn.light{background:#fff0bd;color:#785b20}.parent-status{min-height:24px;font-size:.9rem;color:#53627c;line-height:1.5}.child-list{display:grid;gap:10px}.child-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f7faf8;padding:12px;border-radius:14px}.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{background:white;border-radius:16px;padding:14px}.metric strong{display:block;font-size:1.5rem}.dashboard-hidden{display:none!important}.lang-pills{display:flex;gap:7px;flex-wrap:wrap}.lang-pills span{background:#fff;border-radius:99px;padding:6px 10px;font-size:.8rem}
-.achievement-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.achievement{border:1px solid #ececf2;border-radius:15px;padding:12px;background:#fafbfc;display:flex;gap:9px;align-items:center}.achievement .badge-icon{font-size:1.8rem;filter:grayscale(1);opacity:.45}.achievement.earned{background:#fff9df;border-color:#f1d77a}.achievement.earned .badge-icon{filter:none;opacity:1}.achievement strong{display:block;font-size:.9rem}.achievement small{color:var(--muted)}.history-list{display:grid;gap:8px;margin-top:12px}.history-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 13px;background:#f7faf8;border-radius:12px}.history-row strong{display:block}.history-row small{color:var(--muted)}
+.achievement-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.achievement{border:1px solid #ececf2;border-radius:15px;padding:12px;background:#fafbfc;display:flex;gap:9px;align-items:center}.achievement .badge-icon{font-size:1.8rem;filter:grayscale(1);opacity:.45}.badge-progress{height:5px;background:#e9edf0;border-radius:99px;overflow:hidden;margin-top:7px;min-width:82px}.badge-progress-fill{height:100%;background:linear-gradient(90deg,#4eaa7b,#8b7bd1);border-radius:99px;transition:width .25s}.history-row small+small{display:block;margin-top:3px;color:#6b7890}.achievement.earned{background:#fff9df;border-color:#f1d77a}.achievement.earned .badge-icon{filter:none;opacity:1}.achievement strong{display:block;font-size:.9rem}.achievement small{color:var(--muted)}.history-list{display:grid;gap:8px;margin-top:12px}.history-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 13px;background:#f7faf8;border-radius:12px}.history-row strong{display:block}.history-row small{color:var(--muted)}
 .weekly-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.weekly-card{border:1px solid #ececf2;border-radius:16px;padding:15px;background:#fff}.weekly-bars{height:142px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;margin-top:12px}.weekly-day{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0}.weekly-track{height:105px;width:100%;display:flex;align-items:flex-end;justify-content:center;background:#f5f6f8;border-radius:9px 9px 4px 4px;overflow:hidden}.weekly-fill{width:72%;min-height:3px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#8b7bd1,#69c69b);transition:height .25s}.weekly-day small{font-size:.75rem;color:var(--muted)}.weekly-day b{font-size:.75rem}.weekly-total{font-size:1.45rem;font-weight:800;margin-top:5px}.weekly-caption{font-size:.83rem;color:var(--muted)}.weekly-empty{color:var(--muted);font-size:.85rem;margin-top:8px}
 .skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.skill-card{background:#fff;border:1px solid #ececf2;border-radius:16px;padding:14px}.skill-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.skill-title{font-weight:900}.skill-meta{font-size:.82rem;color:var(--muted);margin-top:5px}.skill-track{height:9px;background:#f0f1f5;border-radius:99px;overflow:hidden;margin-top:10px}.skill-fill{height:100%;width:0;background:linear-gradient(90deg,#70c995,#8b7bd1);border-radius:99px}.skill-footnote{font-size:.82rem;color:var(--muted);margin-top:10px;line-height:1.5}
 .goal-panel{margin-top:18px;padding:16px;border:1px solid #e5eee8;border-radius:16px;background:#f7fcf8}.goal-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.goal-controls input{width:90px;padding:9px;border:1px solid #dfe3eb;border-radius:10px;font:inherit}.goal-track{height:10px;background:#e9edf0;border-radius:99px;overflow:hidden;margin-top:10px}.goal-fill{height:100%;background:linear-gradient(90deg,#4eaa7b,#8b7bd1);width:0}.comparison-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.comparison-card{padding:14px;border:1px solid #ececf2;border-radius:14px;background:#fff}.comparison-card strong{display:block;font-size:1.35rem}.language-select{padding:9px 12px;border:1px solid #d8dbe4;border-radius:12px;background:white;color:var(--ink)}@media(max-width:760px){.comparison-grid{grid-template-columns:1fr}}
@@ -229,10 +229,12 @@ function renderProgress(allRows){
     history.innerHTML="";
     rows.slice(0,20).forEach(r=>{
       const line=document.createElement("div");line.className="history-row";
-      const detail=document.createElement("div"),name=document.createElement("strong"),date=document.createElement("small"),score=document.createElement("strong");
+      const detail=document.createElement("div"),name=document.createElement("strong"),date=document.createElement("small"),result=document.createElement("small"),score=document.createElement("strong");
       name.textContent=gameNames[r.game_key]||r.game_key;
       date.textContent=new Date(r.completed_at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
-      score.textContent=(r.stars||0)+" ⭐";detail.append(name,date);line.append(detail,score);history.appendChild(line);
+      const possible=r.game_key==="memory"?6:10,earned=Math.max(0,Number(r.stars)||0),share=Math.min(100,Math.round(earned/possible*100));
+      result.textContent="Stars earned: "+earned+" / "+possible+" · "+share+"% of available stars";
+      score.textContent=earned+" ⭐";detail.append(name,date,result);line.append(detail,score);history.appendChild(line);
     });
   }
   const skillGroups=[
@@ -281,8 +283,10 @@ function renderProgress(allRows){
   const recommendationButton=document.getElementById("recommendation-play");
   if(recommendationTitle&&recommendationReason&&recommendationButton){
     recommendationTitle.textContent="Try "+nextGame.title+" next!";
+    const recentGame=rows[0],recentSkill=recommendationOrder.find(x=>x.key===recentGame?.game_key);
+    const suggestedCount=rows.filter(r=>r.game_key===nextGame.key).length;
     recommendationReason.textContent=rows.length
-      ? "Your child has practised "+(recommendationOrder.find(x=>x.key===rows[0].game_key)?.skill||"learning")+" recently. "+nextGame.reason+" This is a gentle suggestion based on games played, not a test or diagnosis."
+      ? "Recent activity includes "+(recentSkill?.skill||"learning")+". "+(suggestedCount===0?"There are no completed "+nextGame.skill+" games in this period yet. ":"Your child has completed "+suggestedCount+" "+nextGame.skill+" game"+(suggestedCount===1?"":"s")+" in this period. ")+nextGame.reason+" This is a gentle practice idea based on recorded games, not a test or diagnosis."
       : "Start with a short, friendly activity. "+nextGame.reason;
     recommendationButton.disabled=false;
     recommendationButton.onclick=()=>{setupGame(nextGame.key);document.getElementById("play").scrollIntoView({behavior:"smooth"});};
@@ -319,8 +323,14 @@ function renderProgress(allRows){
   achievements.forEach(a=>{
     const item=document.createElement("div");item.className="achievement"+(a.earned?" earned":"");
     const icon=document.createElement("span");icon.className="badge-icon";icon.textContent=a.icon;
-    const copy=document.createElement("div"),title=document.createElement("strong"),desc=document.createElement("small");
-    title.textContent=a.name;desc.textContent=a.earned?"Unlocked!":a.desc;copy.append(title,desc);item.append(icon,copy);badges.appendChild(item);
+    const copy=document.createElement("div"),title=document.createElement("strong"),desc=document.createElement("small"),track=document.createElement("div"),fill=document.createElement("div");
+    title.textContent=a.name;
+    const current=a.name==="Star Collector"?totalStars:a.name==="Little Champion"?rows.length:rows.length;
+    const target=a.name==="Star Collector"?50:a.name==="Super Star"?100:a.name==="Little Champion"?5:1;
+    const pct=Math.min(100,Math.round(current/target*100));
+    desc.textContent=a.earned?"Unlocked!":(a.name==="Star Collector"||a.name==="Super Star"?current+" / "+target+" stars":current+" / "+target+" games");
+    track.className="badge-progress";track.setAttribute("role","progressbar");track.setAttribute("aria-label",a.name+" progress");track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax",String(target));track.setAttribute("aria-valuenow",String(Math.min(current,target)));
+    fill.className="badge-progress-fill";fill.style.width=pct+"%";track.appendChild(fill);copy.append(title,desc,track);item.append(icon,copy);badges.appendChild(item);
   });
 }
 document.getElementById("parent-login-form").addEventListener("submit",async e=>{e.preventDefault();if(!sb)return;parentMessage("auth-status","Signing in…");const {error}=await sb.auth.signInWithPassword({email:document.getElementById("parent-email").value.trim(),password:document.getElementById("parent-password").value});parentMessage("auth-status",error?error.message:"Signed in successfully.")});
