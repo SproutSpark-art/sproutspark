@@ -63,7 +63,7 @@
 <div class="parent-card"><h3>🌱 Add a child profile</h3><form id="child-form" class="parent-form"><label>Nickname or first name<input id="child-name" maxlength="40" required placeholder="e.g. Little Star"></label><label>Age<select id="child-age" required><option value="">Choose age</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label><label>Learning language<select id="child-language"><option value="en">English</option><option value="ms">Bahasa Malaysia</option><option value="zh">中文 (Mandarin)</option></select></label><button class="parent-btn" type="submit">Add child profile</button></form><p class="parent-status" id="child-status" aria-live="polite"></p></div>
 <div class="parent-card"><h3>👧 Your child profiles</h3><div id="child-list" class="child-list"><p class="small">No profiles yet. Add your first child profile.</p></div></div>
 </div>
-<div class="parent-card" style="margin-top:16px"><div class="gamehead"><h3>📚 Learning progress</h3><button class="parent-btn alt" id="download-progress" type="button">Download report ↓</button></div><p class="small" id="selected-child-label">Choose a child profile to view progress.</p><div class="metric-row"><div class="metric"><strong id="progress-games">0</strong><span class="small">Games completed</span></div><div class="metric"><strong id="progress-stars">0 ⭐</strong><span class="small">Stars earned</span></div><div class="metric"><strong id="progress-activities">0</strong><span class="small">Activities played</span></div></div><div id="progress-list" class="small" style="margin-top:14px">Progress will appear here after a game is completed while a child profile is selected.</div>
+<div class="parent-card" style="margin-top:16px"><div class="gamehead"><h3>📚 Learning progress</h3><button class="parent-btn alt" id="download-progress" type="button">Download report ↓</button></div><p class="small" id="selected-child-label">Choose a child profile to view progress.</p><div class="level-row"><label for="progress-period">Progress period:</label><select id="progress-period"><option value="week">This week</option><option value="month">This month</option><option value="all" selected>All time</option></select><span class="small">The summary, skills and game history update to match this period.</span></div><div class="metric-row"><div class="metric"><strong id="progress-games">0</strong><span class="small">Games completed</span></div><div class="metric"><strong id="progress-stars">0 ⭐</strong><span class="small">Stars earned</span></div><div class="metric"><strong id="progress-activities">0</strong><span class="small">Activities played</span></div></div><div id="progress-list" class="small" style="margin-top:14px">Progress will appear here after a game is completed while a child profile is selected.</div>
 <div style="margin-top:22px"><h3>📅 Weekly learning progress</h3><p class="small">A look at your child’s learning activity from Monday to Sunday this week.</p><div id="weekly-range" class="weekly-caption"></div><div class="weekly-grid"><div class="weekly-card"><strong>🎮 Games completed</strong><div id="weekly-games-total" class="weekly-total">0</div><div class="weekly-caption">games this week</div><div id="weekly-games-chart" class="weekly-bars"></div></div><div class="weekly-card"><strong>⭐ Stars earned</strong><div id="weekly-stars-total" class="weekly-total">0</div><div class="weekly-caption">stars this week</div><div id="weekly-stars-chart" class="weekly-bars"></div></div></div><p id="weekly-note" class="weekly-empty">Your weekly activity will appear here after games are completed.</p></div>
 <div style="margin-top:22px"><h3>📚 Learning skills breakdown</h3><p class="small">See which learning areas your child has practised through completed games.</p><div id="skill-breakdown" class="skill-grid"><p class="small">Skill activity will appear here after games are completed.</p></div><p class="skill-footnote">Percentages show each skill area’s share of completed activities. They are activity indicators, not a test score or measure of mastery.</p></div>
 <div class="parent-card" id="learning-recommendation" style="margin-top:16px;background:linear-gradient(120deg,#fff9df,#effbf4)">
@@ -141,7 +141,15 @@ function downloadProgressReport(){
  link.href=url;link.download="SproutSpark-"+child.nickname.replace(/[^a-z0-9_-]/gi,"-")+"-learning-report.csv";document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
 }
 document.getElementById("download-progress").addEventListener("click",downloadProgressReport);
-function renderProgress(rows){
+document.getElementById("progress-period").addEventListener("change",()=>{if(window.allProgressRows)renderProgress(window.allProgressRows)});
+function renderProgress(allRows){
+  const period=document.getElementById("progress-period")?.value||"all";
+  const now=new Date();
+  const start=new Date(now);start.setHours(0,0,0,0);
+  if(period==="week"){start.setDate(start.getDate()-((start.getDay()+6)%7))}
+  else if(period==="month"){start.setDate(1)}
+  const rows=period==="all"?allRows:allRows.filter(r=>new Date(r.completed_at)>=start);
+  window.allProgressRows=allRows;
   window.currentProgressRows=rows;
   const totalStars=rows.reduce((n,r)=>n+(r.stars||0),0);
   document.getElementById("progress-games").textContent=rows.length;
@@ -213,9 +221,9 @@ function renderProgress(rows){
     recommendationButton.disabled=false;
     recommendationButton.onclick=()=>{setupGame(nextGame.key);document.getElementById("play").scrollIntoView({behavior:"smooth"});};
   }
-  const now=new Date(),monday=new Date(now);monday.setHours(0,0,0,0);monday.setDate(now.getDate()-((now.getDay()+6)%7));
+  const monday=new Date(now);monday.setHours(0,0,0,0);monday.setDate(now.getDate()-((now.getDay()+6)%7));
   const days=Array.from({length:7},(_,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);return d});
-  const weekly=days.map(day=>{const next=new Date(day);next.setDate(day.getDate()+1);const matching=rows.filter(r=>{const t=new Date(r.completed_at);return t>=day&&t<next});return {day,games:matching.length,stars:matching.reduce((n,r)=>n+(r.stars||0),0)}});
+  const weekly=days.map(day=>{const next=new Date(day);next.setDate(day.getDate()+1);const matching=allRows.filter(r=>{const t=new Date(r.completed_at);return t>=day&&t<next});return {day,games:matching.length,stars:matching.reduce((n,r)=>n+(r.stars||0),0)}});
   const weekEnd=new Date(monday);weekEnd.setDate(monday.getDate()+6);
   document.getElementById("weekly-range").textContent=monday.toLocaleDateString(undefined,{day:"numeric",month:"short"})+" – "+weekEnd.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
   const weekGames=weekly.reduce((n,d)=>n+d.games,0),weekStars=weekly.reduce((n,d)=>n+d.stars,0);
