@@ -88,7 +88,7 @@ $('level').addEventListener('change',()=>{if(game!=='memory')setupGame(game)});
 setupGame('abc');
 
 /* Parent accounts and child profiles use Supabase Auth + RLS-protected tables. */
-const SUPABASE_URL = "https://ljhegezopgtdambnlpd.supabase.co";
+const SUPABASE_URL = "https://ljhegeozopgtdambnlpd.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Xgs95kiIwUK_p4uuuzSpdw_y8ifoLAr";
 let sb = null, activeParent = null, selectedChild = null, childProfiles = [];
 const parentConfigReady = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && SUPABASE_PUBLISHABLE_KEY.length > 20 && !SUPABASE_PUBLISHABLE_KEY.includes("YOUR_");
