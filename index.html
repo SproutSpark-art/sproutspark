@@ -66,6 +66,11 @@
 <div class="parent-card" style="margin-top:16px"><h3>📚 Learning progress</h3><p class="small" id="selected-child-label">Choose a child profile to view progress.</p><div class="metric-row"><div class="metric"><strong id="progress-games">0</strong><span class="small">Games completed</span></div><div class="metric"><strong id="progress-stars">0 ⭐</strong><span class="small">Stars earned</span></div><div class="metric"><strong id="progress-activities">0</strong><span class="small">Activities played</span></div></div><div id="progress-list" class="small" style="margin-top:14px">Progress will appear here after a game is completed while a child profile is selected.</div>
 <div style="margin-top:22px"><h3>📅 Weekly learning progress</h3><p class="small">A look at your child’s learning activity from Monday to Sunday this week.</p><div id="weekly-range" class="weekly-caption"></div><div class="weekly-grid"><div class="weekly-card"><strong>🎮 Games completed</strong><div id="weekly-games-total" class="weekly-total">0</div><div class="weekly-caption">games this week</div><div id="weekly-games-chart" class="weekly-bars"></div></div><div class="weekly-card"><strong>⭐ Stars earned</strong><div id="weekly-stars-total" class="weekly-total">0</div><div class="weekly-caption">stars this week</div><div id="weekly-stars-chart" class="weekly-bars"></div></div></div><p id="weekly-note" class="weekly-empty">Your weekly activity will appear here after games are completed.</p></div>
 <div style="margin-top:22px"><h3>📚 Learning skills breakdown</h3><p class="small">See which learning areas your child has practised through completed games.</p><div id="skill-breakdown" class="skill-grid"><p class="small">Skill activity will appear here after games are completed.</p></div><p class="skill-footnote">Percentages show each skill area’s share of completed activities. They are activity indicators, not a test score or measure of mastery.</p></div>
+<div class="parent-card" id="learning-recommendation" style="margin-top:16px;background:linear-gradient(120deg,#fff9df,#effbf4)">
+<h3>💡 A little learning suggestion</h3>
+<p class="small" id="recommendation-reason">Complete a game to receive a suggestion for what to explore next.</p>
+<div class="gamehead"><strong id="recommendation-title">Your next adventure is waiting!</strong><button class="parent-btn alt" id="recommendation-play" type="button" disabled>Play this game →</button></div>
+</div>
 <div style="margin-top:22px"><h3>🏆 Achievement badges</h3><p class="small">Badges unlock automatically as your child learns and plays.</p><div id="achievement-list" class="achievement-grid"></div></div>
 <div style="margin-top:22px"><h3>🕹️ Game history</h3><div id="game-history" class="history-list small">Completed games will appear here.</div></div>
 </div>
@@ -156,6 +161,30 @@ function renderProgress(rows){
       const fill=document.createElement("div");fill.className="skill-fill";fill.style.width=share+"%";fill.style.background=skill.color;track.appendChild(fill);
       card.append(top,meta,track);skillHost.appendChild(card);
     });
+  }
+  // Recommend the least-practised game area from the child's saved activity.
+  const recommendationOrder=[
+    {key:"abc",title:"ABC Garden Adventure",skill:"letters",reason:"A cheerful way to practise recognising letters."},
+    {key:"number",title:"Number Nook",skill:"numbers and counting",reason:"A playful next step for counting and number confidence."},
+    {key:"shape",title:"Shape Safari",skill:"shapes and patterns",reason:"Explore shape recognition and visual patterns."},
+    {key:"memory",title:"Memory Match",skill:"memory and focus",reason:"Practise concentration by finding matching pairs."},
+    {key:"word",title:"Word Builder",skill:"early words",reason:"Try building simple words one letter at a time."}
+  ];
+  const nextGame=[...recommendationOrder].sort((a,b)=>{
+    const countA=rows.filter(r=>r.game_key===a.key).length;
+    const countB=rows.filter(r=>r.game_key===b.key).length;
+    return countA-countB || recommendationOrder.findIndex(x=>x.key===a.key)-recommendationOrder.findIndex(x=>x.key===b.key);
+  })[0];
+  const recommendationTitle=document.getElementById("recommendation-title");
+  const recommendationReason=document.getElementById("recommendation-reason");
+  const recommendationButton=document.getElementById("recommendation-play");
+  if(recommendationTitle&&recommendationReason&&recommendationButton){
+    recommendationTitle.textContent="Try "+nextGame.title+" next!";
+    recommendationReason.textContent=rows.length
+      ? "Your child has practised "+(recommendationOrder.find(x=>x.key===rows[0].game_key)?.skill||"learning")+" recently. "+nextGame.reason+" This is a gentle suggestion based on games played, not a test or diagnosis."
+      : "Start with a short, friendly activity. "+nextGame.reason;
+    recommendationButton.disabled=false;
+    recommendationButton.onclick=()=>{setupGame(nextGame.key);document.getElementById("play").scrollIntoView({behavior:"smooth"});};
   }
   const now=new Date(),monday=new Date(now);monday.setHours(0,0,0,0);monday.setDate(now.getDate()-((now.getDay()+6)%7));
   const days=Array.from({length:7},(_,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);return d});
