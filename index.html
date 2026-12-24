@@ -325,7 +325,7 @@ function renderProgress(allRows){
     const icon=document.createElement("span");icon.className="badge-icon";icon.textContent=a.icon;
     const copy=document.createElement("div"),title=document.createElement("strong"),desc=document.createElement("small"),track=document.createElement("div"),fill=document.createElement("div");
     title.textContent=a.name;
-    const current=a.name==="Star Collector"?totalStars:a.name==="Little Champion"?rows.length:rows.length;
+    const current=(a.name==="Star Collector"||a.name==="Super Star")?totalStars:rows.length;
     const target=a.name==="Star Collector"?50:a.name==="Super Star"?100:a.name==="Little Champion"?5:1;
     const pct=Math.min(100,Math.round(current/target*100));
     desc.textContent=a.earned?"Unlocked!":(a.name==="Star Collector"||a.name==="Super Star"?current+" / "+target+" stars":current+" / "+target+" games");
